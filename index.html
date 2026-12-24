@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Feliz Navidad, Itzel</title>
-<meta name="claude:search" content="Árbol de Navidad dibujado con caracteres ASCII bajo nieve, con guirnaldas, luces y regalos. Al terminar se deshace en nieve y aparece un corazón; al tocarlo se abre una carta escrita a mano en español. Pensado para el celular, de noche y en oscuro.">
+<meta name="claude:search" content="Tres escenas en orden: un árbol de Navidad dibujado con caracteres ASCII bajo la nieve, un ramo de flores de cerezo bajo la luna y, al tocar un corazón, una carta escrita a mano en español. Pensado para el celular, de noche y en oscuro.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -37,9 +37,9 @@ body {
 .heart {
   position: fixed;
   right: max(28px, env(safe-area-inset-right, 0px));
-  top: 50%;
+  bottom: calc(14% + env(safe-area-inset-bottom, 0px));
+  z-index: 6;
   width: 64px; height: 64px;
-  margin-top: -32px;
   padding: 0; border: 0; background: none; cursor: pointer;
   opacity: 0; pointer-events: none;
   transition: opacity 1.6s ease;
@@ -70,7 +70,8 @@ body {
 .replay {
   position: fixed;
   left: max(16px, env(safe-area-inset-left, 0px));
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  z-index: 6;
   font: 400 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
   color: rgba(223, 232, 245, .6);
   background: rgba(223, 232, 245, .07);
@@ -83,7 +84,7 @@ body {
 .replay:focus-visible, .close:focus-visible { outline: 2px solid var(--snow); outline-offset: 3px; }
 
 .letter {
-  position: fixed; inset: 0; z-index: 20;
+  position: fixed; inset: 0; z-index: 40;
   overflow-y: auto; -webkit-overflow-scrolling: touch;
   background: rgba(4, 7, 13, .93);
   padding-block: max(28px, env(safe-area-inset-top, 0px)) max(28px, env(safe-area-inset-bottom, 0px));
@@ -138,12 +139,23 @@ body {
 .sound[aria-pressed="true"] { color: var(--gold); border-color: rgba(230, 185, 74, .5); }
 .sound:hover { color: var(--snow); }
 .sound:focus-visible { outline: 2px solid var(--snow); outline-offset: 3px; }
+/* Escena 2: ramo de flores (video generado con el script de Python) */
+.bloom { position: fixed; inset: 0; z-index: 5; background: #000; opacity: 0; pointer-events: none; transition: opacity 2.4s ease; }
+.bloom.show { opacity: 1; }
+.bloom video { width: 100%; height: 100%; object-fit: contain; display: block; }
 [hidden]{display:none!important}
 </style>
 
 </head>
 <body>
 <canvas id="c" aria-label="Un árbol de Navidad hecho de caracteres bajo la nieve"></canvas>
+
+<div class="bloom" id="bloom" role="img" aria-label="Un ramo de flores de cerezo bajo la luna">
+  <video id="bv" muted loop playsinline preload="auto" poster="flores.jpg" disablepictureinpicture>
+    <source src="flores.mp4" type='video/mp4; codecs="avc1.640028"'>
+    <source src="flores.webm" type="video/webm">
+  </video>
+</div>
 
 <button class="heart" id="heart" aria-label="Abrir la carta">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
@@ -183,7 +195,7 @@ Te dije que estaba leyendo <em>un libro</em>, y hay algo del libro que me hizo p
 </p>
 
 <p style="--i:6">
-Incluso en los días en los que estaba más ocupado —porque siempre estoy ocupado, jajaja—, encontraba momentos para pensar en ti. Cuando me pasaban cosas buenas, muchas veces me habría gustado contártelas. Y creo que eso dice bastante de lo que significas-t para mí, incluso sin que estuvieras realmente presente.
+Incluso en los días en los que estaba más ocupado —porque siempre estoy ocupado, jajaja—, encontraba momentos para pensar en ti. Cuando me pasaban cosas buenas, muchas veces me habría gustado contártelas. Y creo que eso dice bastante de lo que significas para mí, incluso sin que estuvieras realmente presente.
 </p>
 
 <p style="--i:7">
@@ -191,7 +203,7 @@ Sé que puede parecer demasiado dramático, sobre todo porque al final no pasó 
 </p>
 
 <p style="--i:8">
-Sé que no es un buen momento para ti y entiendo que hay cosas en tu vida que requieren toda tu atención. No pretendo añadirte nada,ni espero que tengas una respuesta para todo esto. Solo quiero que sepas que, a pesar de las circunstancias, siempre he deseado que las cosas te salgan bien.
+Sé que no es un buen momento para ti y entiendo que hay cosas en tu vida que requieren toda tu atención. No pretendo añadirte nada, ni espero que tengas una respuesta para todo esto. Solo quiero que sepas que, a pesar de las circunstancias, siempre he deseado que las cosas te salgan bien.
 </p>
 
 <p style="--i:9">
@@ -199,11 +211,11 @@ Muchas veces nos concentramos tanto en lo que no podemos cambiar que terminamos 
 </p>
 
 <p style="--i:10">
-Siempre estas en mis oraciones, Itzel.
+Siempre estás en mis oraciones, Itzel.
 </p>
 
 <p style="--i:11">
-Y ya que es Navidad: Feliz Navidad!. Te quiero mucho. Feliz año y, por si acaso, Feliz vida.
+Y ya que es Navidad: ¡Feliz Navidad! Te quiero mucho. Feliz año y, por si acaso, feliz vida.
 </p>
 
 <p style="--i:12">
@@ -215,7 +227,7 @@ Pd Me la pelan todos los ingenieros JAJAJJAJAJA pero bueno es tu decisión OOOOO
 
       <p class="sign" style="--i:14">Garcia Sainos Jose Esau</p>
     </article>
-    <button class="close" id="close">Volver al árbol</button>
+    <button class="close" id="close">Volver a las flores</button>
   </div>
 </div>
 
@@ -224,6 +236,7 @@ Pd Me la pelan todos los ingenieros JAJAJJAJAJA pero bueno es tu decisión OOOOO
   var cv = document.getElementById('c'), ctx = cv.getContext('2d');
   var heartEl = document.getElementById('heart'), replayEl = document.getElementById('replay');
   var letterEl = document.getElementById('letter'), closeEl = document.getElementById('close');
+  var bloomEl = document.getElementById('bloom'), vidEl = document.getElementById('bv'), vidTried = false;
 
   var cl = function (x, a, b) { return Math.min(b === undefined ? 1 : b, Math.max(a === undefined ? 0 : a, x)); };
   var prog = function (t, a, b) { return cl((t - a) / (b - a)); };
@@ -313,7 +326,7 @@ Pd Me la pelan todos los ingenieros JAJAJJAJAJA pero bueno es tu decisión OOOOO
 
   var t = 0, last = performance.now();
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) t = 18;
+  if (reduce) t = 22;
 
   function put(ch, c, r, color, alpha, dy) {
     ctx.globalAlpha = alpha;
@@ -488,13 +501,21 @@ Pd Me la pelan todos los ingenieros JAJAJJAJAJA pero bueno es tu decisión OOOOO
   }
 
   function sync() {
-    heartEl.classList.toggle('show', t > 16.8);
-    replayEl.classList.toggle('show', t > 18.5 && letterEl.hidden);
+    var showBloom = t > 15.6;
+    bloomEl.classList.toggle('show', showBloom);
+    if (showBloom) {
+      if (!reduce && vidEl.paused && !vidTried) {
+        vidTried = true;
+        var pr = vidEl.play(); if (pr && pr.catch) pr.catch(function () { vidTried = false; });
+      }
+    } else if (!vidEl.paused) { vidEl.pause(); }
+    heartEl.classList.toggle('show', t > 19.5);
+    replayEl.classList.toggle('show', t > 21 && letterEl.hidden);
   }
 
   function frame(now) {
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
-    t += dt; draw(dt); sync();
+    t += dt; if (t < 19) draw(dt); sync();
     requestAnimationFrame(frame);
   }
 
@@ -506,7 +527,7 @@ Pd Me la pelan todos los ingenieros JAJAJJAJAJA pero bueno es tu decisión OOOOO
 
   heartEl.addEventListener('click', openLetter);
   closeEl.addEventListener('click', closeLetter);
-  replayEl.addEventListener('click', function () { t = 0; heartEl.classList.remove('show'); replayEl.classList.remove('show'); });
+  replayEl.addEventListener('click', function () { t = 0; vidTried = false; try { vidEl.currentTime = 0; } catch (e) {} heartEl.classList.remove('show'); replayEl.classList.remove('show'); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !letterEl.hidden) closeLetter(); });
   window.addEventListener('resize', layout);
   window.__seek = function (v) { t = v; };
